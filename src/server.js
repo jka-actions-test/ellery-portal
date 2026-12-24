@@ -1,9 +1,8 @@
 import { createServer } from 'node:http';
 import { findPermits } from './permits.js';
 import { findArchived } from './archive.js';
-import { findPlanning } from './planning.js';
 
-const routes = { '/permits': findPermits, '/archive': findArchived, '/planning': findPlanning };
+const routes = { '/permits': findPermits, '/archive': findArchived };
 
 export const app = createServer(async (req, res) => {
   const url = new URL(req.url, 'http://portal.invalid');
